@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+{% include '_head.html' %}
+<body>
+<header id="header" class="header fixed-top d-flex align-items-center">
+  <div class="d-flex align-items-center justify-content-between">
+    <a href="{{ url_for('admin_home') }}" class="logo d-flex align-items-center">
+      <img src="{{ img(info.logo) }}" alt="System Logo">
+      <span class="d-none d-lg-block">{{ info.short_name }}</span>
+    </a>
+    <i class="bi bi-list toggle-sidebar-btn"></i>
+  </div>
+  <nav class="header-nav ms-auto">
+    <ul class="d-flex align-items-center">
+      <li class="nav-item dropdown pe-3">
+        <a class="nav-link nav-profile d-flex align-items-center pe-0" href="#" data-bs-toggle="dropdown">
+          <img src="{{ img(current_user.avatar) }}" alt="Profile" class="rounded-circle">
+          <span class="d-none d-md-block dropdown-toggle ps-2">{{ current_user.username }}</span>
+        </a>
+        <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow profile">
+          <li class="dropdown-header">
+            <h6>{{ (current_user.firstname ~ ' ' ~ current_user.lastname)|title }}</h6>
+            <span>{{ 'Administrator' if current_user.type == 1 else 'Staff' }}</span>
+          </li>
+          <li><hr class="dropdown-divider"></li>
+          <li><a class="dropdown-item d-flex align-items-center" href="{{ url_for('admin_logout') }}"><i class="bi bi-box-arrow-right"></i><span>Sign Out</span></a></li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<aside id="sidebar" class="sidebar">
+  <ul class="sidebar-nav" id="sidebar-nav">
+    <li class="nav-item"><a class="nav-link {{ '' if page == 'home' else 'collapsed' }}" href="{{ url_for('admin_home') }}"><i class="bi bi-grid"></i><span>Dashboard</span></a></li>
+    <li class="nav-item"><a class="nav-link {{ '' if page == 'items' else 'collapsed' }}" href="{{ url_for('admin_items') }}"><i class="bi bi-question-octagon"></i><span>Items</span></a></li>
+    <li class="nav-item"><a class="nav-link {{ '' if page == 'categories' else 'collapsed' }}" href="{{ url_for('admin_categories') }}"><i class="bi bi-menu-button-wide"></i><span>Categories</span></a></li>
+    <li class="nav-item"><a class="nav-link {{ '' if page == 'inquiries' else 'collapsed' }}" href="{{ url_for('admin_inquiries') }}"><i class="bi bi-envelope"></i><span>Messages</span></a></li>
+    <li class="nav-item"><a class="nav-link {{ '' if page == 'page_welcome' else 'collapsed' }}" href="{{ url_for('admin_page_edit', name='welcome') }}"><i class="bi bi-window-sidebar"></i><span>Welcome Page</span></a></li>
+    {% if current_user.type == 1 %}
+    <li class="nav-heading">Maintenance</li>
+    <li class="nav-item"><a class="nav-link {{ '' if page == 'users' else 'collapsed' }}" href="{{ url_for('admin_users') }}"><i class="bi bi-people"></i><span>Users</span></a></li>
+    <li class="nav-item"><a class="nav-link {{ '' if page == 'system' else 'collapsed' }}" href="{{ url_for('admin_system') }}"><i class="bi bi-gear"></i><span>System Information</span></a></li>
+    {% endif %}
+  </ul>
+</aside>
+
+<main id="main" class="main">
+  <div class="pagetitle">
+    <h1>{{ title }}</h1>
+    <nav><ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="{{ url_for('admin_home') }}">Dashboard</a></li>
+      {% if page != 'home' %}<li class="breadcrumb-item active">{{ title }}</li>{% endif %}
+    </ol></nav>
+  </div>
+  {% include '_flash.html' %}
+  {% block content %}{% endblock %}
+</main>
+
+<a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+<script src="{{ url_for('static', filename='vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+<script src="{{ url_for('static', filename='vendor/simple-datatables/simple-datatables.js') }}"></script>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+<script>
+  // any <form data-confirm="..."> asks before submitting (used for delete buttons)
+  document.addEventListener('submit', function(e){
+    var m = e.target.getAttribute('data-confirm');
+    if (m && !confirm(m)) e.preventDefault();
+  });
+  document.querySelectorAll('table.datatable').forEach(function(t){ new simpleDatatables.DataTable(t); });
+</script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

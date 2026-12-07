@@ -1,0 +1,34 @@
+{% extends 'admin/base.html' %}
+{% block content %}
+<div class="card rounded-0"><div class="card-header"><div class="d-flex justify-content-end">
+  <a href="{{ url_for('admin_item_form') }}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Create New</a></div></div>
+<div class="card-body"><div class="table-responsive pt-3">
+<table class="table table-sm table-hover table-striped table-bordered datatable">
+  <thead><tr><th>#</th><th>Date Created</th><th>Founder</th><th>Title</th><th>Status</th><th>Action</th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+  <tr>
+    <td class="text-center">{{ loop.index }}</td>
+    <td>{{ r.created_at|dt }}</td>
+    <td>{{ r.fullname }}</td>
+    <td><p class="text-center truncate-1 mb-0" style="max-width:250px">{{ r.title }}</p></td>
+    <td class="text-center">
+      {% if r.status == 1 %}<span class="badge bg-primary px-3 rounded-pill">Published</span>
+      {% elif r.status == 2 %}<span class="badge bg-success px-3 rounded-pill">Claimed</span>
+      {% else %}<span class="badge bg-secondary px-3 rounded-pill">Pending</span>{% endif %}
+    </td>
+    <td align="center"><div class="dropdown">
+      <button type="button" class="btn p-1 btn-default btn-sm border dropdown-toggle" data-bs-toggle="dropdown">Action</button>
+      <div class="dropdown-menu">
+        <a class="dropdown-item" href="{{ url_for('admin_item_view', item_id=r.id) }}"><span class="bi bi-card-text text-dark"></span> View</a>
+        <div class="dropdown-divider"></div>
+        <a class="dropdown-item" href="{{ url_for('admin_item_form', item_id=r.id) }}"><span class="bi bi-pencil-square text-primary"></span> Edit</a>
+        <div class="dropdown-divider"></div>
+        <form method="post" action="{{ url_for('admin_item_delete', item_id=r.id) }}" data-confirm="Are you sure to delete this item permanently?">
+          <button class="dropdown-item"><span class="bi bi-trash text-danger"></span> Delete</button></form>
+      </div></div></td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table></div></div></div>
+{% endblock %}

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in | {{ info.name }}</title>
+  <link href="{{ img(info.logo) }}" rel="icon">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="{{ url_for('static', filename='vendor/bootstrap-icons/bootstrap-icons.css') }}" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    :root{--brand:#4154f1;--brand2:#6a5cff;--ink:#1b2559;--muted:#7b83a6;--line:#e3e7f5}
+    html,body{height:100%}
+    body{font-family:'Poppins',system-ui,sans-serif;color:var(--ink);background:#0d1230;display:flex;min-height:100vh}
+
+    /* ---------- left: brand panel ---------- */
+    .brand{flex:1.15;position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:48px 56px;color:#fff;overflow:hidden;
+      background:linear-gradient(135deg,rgba(26,34,110,.92),rgba(65,84,241,.80)),url('{{ img(info.cover) }}') center/cover no-repeat}
+    .brand::before,.brand::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.07);animation:float 9s ease-in-out infinite}
+    .brand::before{width:420px;height:420px;right:-140px;top:-120px}
+    .brand::after{width:300px;height:300px;left:-90px;bottom:-100px;animation-delay:-4s}
+    @keyframes float{50%{transform:translateY(22px) scale(1.04)}}
+    .brand-top{display:flex;align-items:center;gap:14px;position:relative;z-index:1}
+    .brand-top img{height:56px;width:56px;object-fit:contain;background:#fff;border-radius:10px;padding:0;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+    .brand-top span{font-weight:600;font-size:1.15rem;letter-spacing:.2px}
+    .brand-mid{position:relative;z-index:1;max-width:520px}
+    .brand-mid h1{font-size:2.6rem;line-height:1.15;font-weight:700;margin-bottom:18px}
+    .brand-mid p{font-size:1.02rem;font-weight:300;opacity:.9;line-height:1.7}
+    .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+    .chips div{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.22);padding:9px 16px;border-radius:50px;font-size:.85rem}
+    .brand-bottom{position:relative;z-index:1;font-size:.8rem;opacity:.65}
+
+    /* ---------- right: form panel ---------- */
+    .panel{flex:1;display:flex;align-items:center;justify-content:center;padding:32px;background:#f6f8ff}
+    .card{width:100%;max-width:410px;background:#fff;border-radius:24px;padding:44px 38px;box-shadow:0 30px 70px rgba(30,40,120,.14);animation:rise .6s ease both}
+    @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+    .home-link{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:.88rem;text-decoration:none;margin-bottom:26px;transition:color .2s}
+    .home-link:hover{color:var(--brand)}
+    .home-link:focus-visible{outline:2px solid var(--brand);outline-offset:4px;border-radius:4px}
+    .avatar{width:64px;height:64px;border-radius:20px;background:linear-gradient(135deg,var(--brand),var(--brand2));display:grid;place-items:center;color:#fff;font-size:1.8rem;margin-bottom:22px;box-shadow:0 12px 26px rgba(65,84,241,.35)}
+    .card h2{font-size:1.65rem;font-weight:700;margin-bottom:6px}
+    .card .sub{color:var(--muted);font-size:.92rem;margin-bottom:28px}
+
+    .field{position:relative;margin-bottom:18px}
+    .field>i.lead{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:#a3abcc;font-size:1.1rem;transition:.2s;pointer-events:none}
+    .field input{width:100%;height:54px;border:1.5px solid var(--line);border-radius:14px;padding:0 48px 0 46px;font:inherit;font-size:.95rem;color:var(--ink);background:#fafbff;outline:none;transition:.2s}
+    .field input::placeholder{color:#a9b0cf}
+    .field input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 4px rgba(65,84,241,.12)}
+    .field input:focus ~ i.lead,.field input:focus + i.lead{color:var(--brand)}
+    .field .toggle{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:none;color:#a3abcc;font-size:1.15rem;cursor:pointer;width:38px;height:38px;border-radius:10px}
+    .field .toggle:hover{color:var(--brand);background:#eef0ff}
+
+    .alert{display:flex;align-items:center;gap:10px;background:#fff0f1;color:#c62839;border:1px solid #ffd3d8;border-radius:12px;padding:12px 14px;font-size:.88rem;margin-bottom:18px;animation:shake .4s}
+    @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+    .btn{width:100%;height:54px;border:0;border-radius:14px;font:inherit;font-weight:600;font-size:1rem;color:#fff;cursor:pointer;margin-top:6px;
+      background:linear-gradient(135deg,var(--brand),var(--brand2));box-shadow:0 14px 28px rgba(65,84,241,.35);transition:.2s;display:flex;align-items:center;justify-content:center;gap:10px}
+    .btn:hover{transform:translateY(-2px);box-shadow:0 18px 34px rgba(65,84,241,.42)}
+    .btn:active{transform:translateY(0)}
+    .btn.loading{pointer-events:none;opacity:.85}
+    .btn.loading i{animation:spin .8s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .secure{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--muted);font-size:.8rem;margin-top:24px}
+
+    @media (max-width:900px){
+      .brand{display:none}
+      .panel{background:linear-gradient(135deg,rgba(26,34,110,.92),rgba(65,84,241,.85)),url('{{ img(info.cover) }}') center/cover no-repeat}
+    }
+    @media (max-width:480px){.card{padding:34px 24px;border-radius:20px}}
+  </style>
+</head>
+<body>
+  <section class="brand">
+    <div class="brand-top">
+      <img src="{{ img(info.logo) }}" alt="">
+      <span>{{ info.name }}</span>
+    </div>
+    <div class="brand-mid">
+      <h1>Reuniting people with what they've lost.</h1>
+      <p>Manage found items, review new submissions, answer messages and keep your lost and found running smoothly, all in one place.</p>
+      <div class="chips">
+        <div><i class="bi bi-box-seam"></i> Items</div>
+        <div><i class="bi bi-tags"></i> Categories</div>
+        <div><i class="bi bi-chat-dots"></i> Messages</div>
+      </div>
+    </div>
+    <div class="brand-bottom">{{ info.short_name }}</div>
+  </section>
+
+  <section class="panel">
+    <div class="card">
+      <a class="home-link" href="{{ url_for('home') }}"><i class="bi bi-arrow-left"></i> Back to home</a>
+      <div class="avatar"><i class="bi bi-shield-lock"></i></div>
+      <h2>Welcome back</h2>
+      <p class="sub">Sign in to your admin account to continue.</p>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+          <div class="alert"><i class="bi bi-exclamation-circle-fill"></i> {{ message }}</div>
+        {% endfor %}
+      {% endwith %}
+
+      <form method="post" id="login-form" autocomplete="on">
+        <div class="field">
+          <input type="text" name="username" placeholder="Username" required autofocus autocomplete="username">
+          <i class="bi bi-person lead"></i>
+        </div>
+        <div class="field">
+          <input type="password" name="password" id="password" placeholder="Password" required autocomplete="current-password">
+          <i class="bi bi-lock lead"></i>
+          <button type="button" class="toggle" id="toggle" aria-label="Show password"><i class="bi bi-eye"></i></button>
+        </div>
+        <button class="btn" type="submit" id="submit"><span>Sign in</span> <i class="bi bi-arrow-right"></i></button>
+      </form>
+
+      <div class="secure"><i class="bi bi-shield-check"></i> Secure admin access</div>
+    </div>
+  </section>
+
+  <script>
+    var pw = document.getElementById('password'), tg = document.getElementById('toggle');
+    tg.addEventListener('click', function () {
+      var show = pw.type === 'password';
+      pw.type = show ? 'text' : 'password';
+      tg.innerHTML = '<i class="bi bi-eye' + (show ? '-slash' : '') + '"></i>';
+    });
+    document.getElementById('login-form').addEventListener('submit', function () {
+      var b = document.getElementById('submit');
+      b.classList.add('loading');
+      b.innerHTML = '<span>Signing in...</span> <i class="bi bi-arrow-repeat"></i>';
+    });
+  </script>
+</body>
+</html>

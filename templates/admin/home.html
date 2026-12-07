@@ -1,0 +1,36 @@
+{% extends 'admin/base.html' %}
+{% macro card(title, sub, value, icon, color) %}
+<div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-12 col-12">
+  <div class="card info-card"><div class="card-body">
+    <h5 class="card-title">{{ title }} <span>| {{ sub }}</span></h5>
+    <div class="d-flex align-items-center justify-content-between">
+      <div class="card-icon rounded-circle d-flex align-items-center justify-content-center bg-{{ color }} bg-opacity-25 text-{{ color }}"><i class="bi bi-{{ icon }}"></i></div>
+      <div class="ps-3"><h6>{{ value }}</h6></div>
+    </div>
+  </div></div>
+</div>
+{% endmacro %}
+{% block content %}
+<section class="section dashboard"><div class="row">
+  {{ card('Categories', 'Active', stats.cat_active, 'menu-button-wide', 'success') }}
+  {{ card('Categories', 'Inactive', stats.cat_inactive, 'menu-button-wide', 'dark') }}
+  {{ card('Item Entry', 'Pending', stats.item_pending, 'question-octagon', 'dark') }}
+  {{ card('Item Entry', 'Published', stats.item_published, 'question-octagon', 'primary') }}
+  {{ card('Item Entry', 'Claimed', stats.item_claimed, 'check-circle', 'success') }}
+  {{ card('Messages', 'Unread', stats.unread, 'envelope', 'danger') }}
+  <div class="col-12"><div class="card"><div class="card-body">
+    <h5 class="card-title"></h5>
+    {% if banners %}
+    <div id="banner-slider" class="carousel slide" data-bs-ride="carousel" style="height:400px">
+      <div class="carousel-inner h-100">
+        {% for b in banners %}
+        <div class="carousel-item h-100 {{ 'active' if loop.first }}">
+          <img src="{{ url_for('static', filename='uploads/banner/' ~ b) }}" class="d-block w-100 h-100" style="object-fit:cover" alt="Banner {{ loop.index }}">
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% else %}<div class="text-muted text-center">No Banner has been set</div>{% endif %}
+  </div></div></div>
+</div></section>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends 'admin/base.html' %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-lg-8 col-md-10">
+<div class="card rounded-0"><form method="post" enctype="multipart/form-data">
+  <div class="card-header py-1"><b>{{ 'Update User Details' if r else 'New User' }}</b></div>
+  <div class="card-body"><div class="container-fluid mt-3">
+    <div class="row">
+      <div class="col-md-4 mb-3"><label class="form-label">First Name</label><input type="text" name="firstname" class="form-control form-control-sm" value="{{ r.firstname if r }}" required></div>
+      <div class="col-md-4 mb-3"><label class="form-label">Middle Name <small class="text-muted">(optional)</small></label><input type="text" name="middlename" class="form-control form-control-sm" value="{{ r.middlename if r and r.middlename }}"></div>
+      <div class="col-md-4 mb-3"><label class="form-label">Last Name</label><input type="text" name="lastname" class="form-control form-control-sm" value="{{ r.lastname if r }}" required></div>
+    </div>
+    <div class="mb-3"><label class="form-label">Username</label><input type="text" name="username" class="form-control form-control-sm" value="{{ r.username if r }}" required></div>
+    <div class="mb-3"><label class="form-label">Password</label>
+      <input type="password" name="password" class="form-control form-control-sm" {{ '' if r else 'required' }} autocomplete="new-password">
+      {% if r %}<small class="text-muted"><i>Leave this blank if you don't want to change the password.</i></small>{% endif %}</div>
+    <div class="mb-3"><label class="form-label">User Type</label>
+      <select name="type" class="form-select form-select-sm" required>
+        <option value="1" {{ 'selected' if r and r.type == 1 }}>Administrator</option>
+        <option value="2" {{ 'selected' if not r or r.type == 2 }}>Staff</option>
+      </select></div>
+    <div class="mb-3"><label class="form-label">Avatar</label>
+      <input type="file" name="img" id="customFile" class="form-control form-control-sm" accept="image/png, image/jpeg"></div>
+    <div class="d-flex justify-content-center"><img src="{{ img(r.avatar if r else '') }}" id="cimg" class="img-thumbnail rounded-circle" style="width:120px;height:120px;object-fit:cover" alt=""></div>
+  </div></div>
+  <div class="card-footer py-2 text-center">
+    <button class="btn btn-primary btn-sm"><i class="bi bi-save"></i> Save</button>
+    <a class="btn btn-light btn-sm border" href="{{ url_for('admin_users') }}"><i class="bi bi-x-lg"></i> Cancel</a>
+  </div>
+</form></div></div></div>
+{% endblock %}
+{% block scripts %}
+<script>
+$('#customFile').on('change', function(){
+  if (this.files && this.files[0]) { var rd = new FileReader(); rd.onload = e => $('#cimg').attr('src', e.target.result); rd.readAsDataURL(this.files[0]); }
+});
+</script>
+{% endblock %}

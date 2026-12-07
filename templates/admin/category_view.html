@@ -1,0 +1,17 @@
+{% extends 'admin/base.html' %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-lg-8 col-md-10">
+<div class="card rounded-0"><div class="card-body"><div class="container-fluid">
+  <dl>
+    <dt class="text-muted">Name</dt><dd class="ps-4">{{ r.name }}</dd>
+    <dt class="text-muted">Description</dt><dd class="ps-4">{{ r.description|nl2br }}</dd>
+    <dt class="text-muted">Status</dt><dd class="ps-4">{% if r.status == 1 %}<span class="badge bg-success px-3 rounded-pill">Active</span>{% else %}<span class="badge bg-secondary px-3 rounded-pill">Inactive</span>{% endif %}</dd>
+  </dl>
+</div></div>
+<div class="card-footer py-2 text-center d-flex justify-content-center gap-2">
+  <form method="post" action="{{ url_for('admin_category_delete', cid=r.id) }}" data-confirm="Are you sure to delete this category permanently?">
+    <button class="btn btn-danger btn-sm"><i class="bi bi-trash"></i> Delete</button></form>
+  <a class="btn btn-primary btn-sm" href="{{ url_for('admin_category_form', cid=r.id) }}"><i class="bi bi-pencil-square"></i> Edit</a>
+  <a class="btn btn-light btn-sm border" href="{{ url_for('admin_categories') }}"><i class="bi bi-chevron-left"></i> Back to List</a>
+</div></div></div></div>
+{% endblock %}

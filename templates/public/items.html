@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1 class="pageTitle text-center titleTxt">Lost and Found Items</h1>
+<hr class="mx-auto bg-primary border-primary opacity-100" style="width:50px">
+<div class="container-sm">
+  <div class="row">
+    <div class="col-lg-3 col-md-4 col-sm-12 col-12">
+      <form class="mb-3" method="get" action="{{ url_for('items') }}">
+        {% if cat %}<input type="hidden" name="cid" value="{{ cat.id }}">{% endif %}
+        <div class="input-group">
+          <input type="search" name="q" value="{{ search }}" class="form-control" placeholder="Search items...">
+          <button class="btn btn-primary"><i class="bi bi-search"></i></button>
+        </div>
+      </form>
+      <div class="list-group">
+        <a href="{{ url_for('items') }}" class="list-group-item list-group-item-action{{ ' active' if not cat }}">All Items</a>
+        {% for c in categories %}
+        <a href="{{ url_for('items', cid=c.id) }}" class="list-group-item list-group-item-action{{ ' active' if cat and cat.id == c.id }}">{{ c.name }}</a>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="col-lg-9 col-md-8 col-sm-12 col-12">
+      {% if cat %}
+        <h3 class="titleTxt">{{ cat.name }}</h3>
+        <div>{{ cat.description|nl2br }}</div>
+      {% endif %}
+      <div id="item-list">
+        {% for row in rows %}
+        <a href="{{ url_for('item_view', item_id=row.id) }}" class="item-item text-decoration-none text-reset">
+          <div class="card">
+            <div class="item-card-img"><img src="{{ img(row.image_path) }}" alt=""></div>
+            <div class="card-body pt-3">
+              <h4 class="card-title">{{ row.title }}</h4>
+              <p class="truncate-3">{{ row.description }}</p>
+              {% if row.status == 2 %}<span class="badge bg-success rounded-pill">Claimed</span>{% endif %}
+            </div>
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+      {% if not rows %}<div class="text-muted text-center">No item Listed Yet</div>{% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

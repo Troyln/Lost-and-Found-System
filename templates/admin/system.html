@@ -1,0 +1,46 @@
+{% extends 'admin/base.html' %}
+{% block content %}
+<div class="card rounded-0"><form method="post" enctype="multipart/form-data">
+  <div class="card-body pt-4"><div class="container-fluid">
+    <h5 class="card-title">System Details</h5>
+    <div class="row">
+      <div class="col-md-6 mb-3"><label class="form-label">System Name</label><input type="text" name="name" class="form-control" value="{{ info.name }}" required></div>
+      <div class="col-md-6 mb-3"><label class="form-label">System Short Name</label><input type="text" name="short_name" class="form-control" value="{{ info.short_name }}" required></div>
+    </div>
+    <h5 class="card-title">Contact Information</h5>
+    <div class="row">
+      <div class="col-md-6 mb-3"><label class="form-label">Email</label><input type="email" name="email" class="form-control" value="{{ info.email }}"></div>
+      <div class="col-md-3 mb-3"><label class="form-label">Telephone #</label><input type="text" name="phone" class="form-control" value="{{ info.phone }}"></div>
+      <div class="col-md-3 mb-3"><label class="form-label">Mobile #</label><input type="text" name="mobile" class="form-control" value="{{ info.mobile }}"></div>
+      <div class="col-12 mb-3"><label class="form-label">Address</label><textarea name="address" rows="2" class="form-control">{{ info.address }}</textarea></div>
+    </div>
+    <h5 class="card-title">Images</h5>
+    <div class="row">
+      <div class="col-md-6 mb-3"><label class="form-label">System Logo</label>
+        <input type="file" name="logo" class="form-control" accept="image/png, image/jpeg">
+        <img src="{{ img(info.logo) }}" class="img-thumbnail logo-rounded mt-2" style="height:90px" alt=""></div>
+      <div class="col-md-6 mb-3"><label class="form-label">Website Cover</label>
+        <input type="file" name="cover" class="form-control" accept="image/png, image/jpeg">
+        <img src="{{ img(info.cover) }}" class="img-thumbnail mt-2" style="height:90px" alt=""></div>
+      <div class="col-12 mb-3"><label class="form-label">Add Banner Images (dashboard slider)</label>
+        <input type="file" name="banners" class="form-control" accept="image/png, image/jpeg" multiple></div>
+    </div>
+  </div></div>
+  <div class="card-footer text-center py-2"><button class="btn btn-primary btn-sm"><i class="bi bi-save"></i> Update</button></div>
+</form></div>
+
+{% if banners %}
+<div class="card rounded-0 mt-3"><div class="card-body pt-4">
+  <h5 class="card-title">Current Banners</h5>
+  <div class="row">
+  {% for b in banners %}
+    <div class="col-md-3 col-6 mb-3 text-center">
+      <img src="{{ url_for('static', filename='uploads/banner/' ~ b) }}" class="img-thumbnail" style="height:100px;object-fit:cover" alt="">
+      <form method="post" action="{{ url_for('admin_banner_delete', name=b) }}" data-confirm="Remove this banner image?" class="mt-1">
+        <button class="btn btn-outline-danger btn-sm"><i class="bi bi-trash"></i> Remove</button></form>
+    </div>
+  {% endfor %}
+  </div>
+</div></div>
+{% endif %}
+{% endblock %}

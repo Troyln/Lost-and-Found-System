@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+{% include '_head.html' %}
+<body class="toggle-sidebar">
+<header id="header" class="header fixed-top d-flex align-items-center">
+  <div class="container-lg d-flex justify-content-between px-4">
+    <div class="d-flex align-items-center justify-content-between">
+      <a href="{{ url_for('home') }}" class="logo d-flex align-items-center">
+        <img src="{{ img(info.logo) }}" alt="System Logo">
+        <span class="d-none d-lg-block">{{ info.short_name }}</span>
+      </a>
+    </div>
+    <nav class="header-nav me-auto">
+      <ul class="d-flex align-items-center h-100">
+        <li class="nav-item pe-3"><a href="{{ url_for('home') }}" class="nav-link">Home</a></li>
+        <li class="nav-item pe-3"><a href="{{ url_for('items') }}" class="nav-link">Lost and Found</a></li>
+        <li class="nav-item pe-3"><a href="{{ url_for('found') }}" class="nav-link">Post an Item</a></li>
+        <li class="nav-item pe-3"><a href="{{ url_for('contact') }}" class="nav-link">Contact Us</a></li>
+      </ul>
+    </nav>
+    <div class="d-flex align-items-center justify-content-between">
+      <a href="{{ url_for('admin_home') }}" class="btn btn-primary">Login</a>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="main">
+  {% if page == 'home' %}
+  <div class="col-12">
+    <div id="site-header" style="--bg: url({{ img(info.cover) }})">
+      <div class="header-content">
+        <div class="siteTitle">{{ info.name }}</div>
+        <hr class="border-light opacity-100 mx-auto" style="width:100px;border-width:3px">
+        <a href="{{ url_for('items') }}" class="btn btn-lg btn-primary rounded-pill col-lg-3 col-md-5 col-sm-7 col-10 mx-auto d-block">Find Item</a>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+  <div class="container-xl px-4">
+    {% include '_flash.html' %}
+    {% block content %}{% endblock %}
+  </div>
+</main>
+
+<a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+<script src="{{ url_for('static', filename='vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

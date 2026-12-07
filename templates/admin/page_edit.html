@@ -1,0 +1,20 @@
+{% extends 'admin/base.html' %}
+{% block content %}
+<div class="card rounded-0"><form method="post">
+  <div class="card-body pt-4">
+    <p class="text-muted small">This content is shown on the public Home page.</p>
+    <textarea name="content" id="content" rows="18">{{ content }}</textarea>
+  </div>
+  <div class="card-footer text-center py-2"><button class="btn btn-primary btn-sm"><i class="bi bi-save"></i> Update</button></div>
+</form></div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='vendor/tinymce/tinymce.min.js') }}"></script>
+<script>
+tinymce.init({
+  selector: '#content', height: 450, license_key: 'gpl', promotion: false, branding: false,
+  plugins: 'advlist autolink lists link image charmap preview anchor searchreplace visualblocks code fullscreen insertdatetime media table wordcount',
+  toolbar: 'undo redo | blocks | bold italic underline | alignleft aligncenter alignright | bullist numlist | link image | code'
+});
+</script>
+{% endblock %}
