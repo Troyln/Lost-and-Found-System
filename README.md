@@ -46,7 +46,7 @@ only administrators can manage users and system information.
 ## Project layout
 
 ```
-app.py          all routes + database code (this replaces the PHP "classes" folder)
+app.py          all routes + database code 
 templates/      HTML pages (Jinja2); templates/admin = management site
 static/         CSS, JavaScript, Bootstrap, images and uploads
 data/lfis.db    SQLite database (auto-created)
