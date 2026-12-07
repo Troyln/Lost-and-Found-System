@@ -53,10 +53,3 @@ data/lfis.db    SQLite database (auto-created)
 data/pages/     editable Home page content
 ```
 
-## Differences from the PHP original
-
-- MySQL replaced by SQLite (single file, nothing to install).
-- Passwords use Werkzeug hashing; the default admin password is new (`admin123`).
-- Extras: item search box, "Claimed" count on dashboard, unread messages count,
-  banner upload/remove in System Information.
-- Uploaded images keep their original format (PNG/JPG, max 8 MB).
