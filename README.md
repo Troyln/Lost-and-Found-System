@@ -1,8 +1,4 @@
-# Lost and Found Information System (Python version)
-
-Python / Flask / SQLite rewrite of the PHP + MySQL "Lost and Found Information System".
-Same pages, same features, same look. **No XAMPP, no MySQL, no Apache needed.**
-
+# Lost and Found Information System
 ## Run it (Windows)
 
 1. Install Python 3.9+ from python.org (tick **"Add Python to PATH"**).
