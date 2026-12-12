@@ -16,7 +16,7 @@ from blueprints.public import save_upload, resolve_category
 
 
 def read_page(name):
-    pages_dir = os.path.join(current_app.root_path, "data", "pages")
+    pages_dir = current_app.config["PAGE_CONTENT_DIR"]
     p = os.path.join(pages_dir, f"{name}.html")
     return open(p, encoding="utf-8").read() if os.path.isfile(p) else ""
 
@@ -360,7 +360,7 @@ def user_delete(user_id):
 def page_edit(name):
     if name not in ["welcome"]:
         abort(404)
-    pages_dir = os.path.join(current_app.root_path, "data", "pages")
+    pages_dir = current_app.config["PAGE_CONTENT_DIR"]
     os.makedirs(pages_dir, exist_ok=True)
     file_path = os.path.join(pages_dir, f"{name}.html")
 

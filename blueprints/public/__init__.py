@@ -57,7 +57,7 @@ def resolve_category(value):
 
 
 def read_page(name):
-    pages_dir = os.path.join(current_app.root_path, "data", "pages")
+    pages_dir = current_app.config["PAGE_CONTENT_DIR"]
     p = os.path.join(pages_dir, f"{name}.html")
     return open(p, encoding="utf-8").read() if os.path.isfile(p) else ""
 

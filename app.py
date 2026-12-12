@@ -22,6 +22,7 @@ def create_app(config_name=None, init_database=True):
     config_name = config_name or os.environ.get("FLASK_CONFIG", "default")
     app = Flask(__name__)
     app.config.from_object(config[config_name])
+    app.config.setdefault("PAGE_CONTENT_DIR", os.path.join(app.root_path, "data", "pages"))
 
     # Initialize extensions
     init_extensions(app)

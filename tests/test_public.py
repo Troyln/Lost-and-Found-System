@@ -1,4 +1,7 @@
+import os
+
 import pytest
+
 from models import Item, Category, Inquiry
 
 
@@ -7,6 +10,16 @@ class TestPublicRoutes:
         response = client.get("/")
         assert response.status_code == 200
         assert b"Welcome" in response.data or b"Lost" in response.data
+
+    def test_home_page_displays_saved_welcome_content(self, client, app):
+        page_path = os.path.join(app.config["PAGE_CONTENT_DIR"], "welcome.html")
+        with open(page_path, "w", encoding="utf-8") as page:
+            page.write("<p>Welcome page test content</p>")
+
+        response = client.get("/")
+
+        assert response.status_code == 200
+        assert b"Welcome page test content" in response.data
 
     def test_items_page(self, client):
         response = client.get("/items")

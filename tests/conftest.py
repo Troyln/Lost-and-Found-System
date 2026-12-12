@@ -10,7 +10,7 @@ from models import db, User, Category, Item, Inquiry, SystemInfo
 
 
 @pytest.fixture
-def app():
+def app(tmp_path):
     """Create application for testing."""
     db_fd, db_path = tempfile.mkstemp(suffix=".db")
     os.close(db_fd)
@@ -18,6 +18,8 @@ def app():
     app = create_app("testing", init_database=False)
     app.config["SQLALCHEMY_DATABASE_URI"] = f"sqlite:///{db_path}"
     app.config["WTF_CSRF_ENABLED"] = False
+    app.config["PAGE_CONTENT_DIR"] = str(tmp_path / "pages")
+    os.makedirs(app.config["PAGE_CONTENT_DIR"])
 
     with app.app_context():
         db.create_all()
