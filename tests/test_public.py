@@ -2,10 +2,15 @@ import os
 
 import pytest
 
+from app import app as wsgi_app
 from models import Item, Category, Inquiry
 
 
 class TestPublicRoutes:
+    def test_wsgi_app_entrypoint(self):
+        response = wsgi_app.test_client().get("/")
+        assert response.status_code == 200
+
     def test_home_page(self, client):
         response = client.get("/")
         assert response.status_code == 200

@@ -5,7 +5,13 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+previous_flask_config = os.environ.get("FLASK_CONFIG")
+os.environ["FLASK_CONFIG"] = "testing"
 from app import create_app
+if previous_flask_config is None:
+    os.environ.pop("FLASK_CONFIG", None)
+else:
+    os.environ["FLASK_CONFIG"] = previous_flask_config
 from models import db, User, Category, Item, Inquiry, SystemInfo
 
 

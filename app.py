@@ -96,9 +96,9 @@ def create_app(config_name=None, init_database=True):
     return app
 
 
-# For direct execution
+# WSGI entry point used by Gunicorn (for example, `gunicorn app:app`).
+app = create_app()
+
+
 if __name__ == "__main__":
-    from flask import session
-    from datetime import datetime
-    app = create_app()
     app.run(debug=True)
