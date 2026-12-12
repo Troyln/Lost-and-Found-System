@@ -5,3 +5,7 @@ __pycache__/
 venv/
 *.log
 .DS_Store
+# Database files
+data/lfis.db
+data/*.db
+instance/
