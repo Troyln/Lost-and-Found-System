@@ -2,8 +2,10 @@
 {% block content %}
 <div class="card rounded-0"><form method="post">
   <div class="card-body pt-4">
+    {{ form.hidden_tag() }}
     <p class="text-muted small">This content is shown on the public Home page.</p>
-    <textarea name="content" id="content" rows="18">{{ content }}</textarea>
+    {{ form.content(id="content", rows=18) }}
+    {% if form.content.errors %}<div class="text-danger small">{{ form.content.errors[0] }}</div>{% endif %}
   </div>
   <div class="card-footer text-center py-2"><button class="btn btn-primary btn-sm"><i class="bi bi-save"></i> Update</button></div>
 </form></div>

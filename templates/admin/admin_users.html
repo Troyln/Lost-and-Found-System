@@ -1,12 +1,12 @@
 {% extends 'admin/base.html' %}
 {% block content %}
 <div class="card rounded-0"><div class="card-header"><div class="d-flex justify-content-end">
-  <a href="{{ url_for('admin_user_form') }}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Add New</a></div></div>
+  <a href="{{ url_for('admin.user_new') }}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Add New</a></div></div>
 <div class="card-body"><div class="table-responsive pt-3">
 <table class="table table-sm table-hover table-striped table-bordered datatable">
   <thead><tr><th>#</th><th>Avatar</th><th>Name</th><th>Username</th><th>Type</th><th>Action</th></tr></thead>
   <tbody>
-  {% for r in rows %}
+  {% for r in users %}
   <tr>
     <td class="text-center">{{ loop.index }}</td>
     <td class="text-center"><img src="{{ img(r.avatar) }}" class="rounded-circle" style="width:36px;height:36px;object-fit:cover" alt=""></td>
@@ -16,9 +16,10 @@
     <td align="center"><div class="dropdown">
       <button type="button" class="btn p-1 btn-default btn-sm border dropdown-toggle" data-bs-toggle="dropdown">Action</button>
       <div class="dropdown-menu">
-        <a class="dropdown-item" href="{{ url_for('admin_user_form', uid=r.id) }}"><span class="bi bi-pencil-square text-primary"></span> Edit</a>
+        <a class="dropdown-item" href="{{ url_for('admin.user_edit', user_id=r.id) }}"><span class="bi bi-pencil-square text-primary"></span> Edit</a>
         <div class="dropdown-divider"></div>
-        <form method="post" action="{{ url_for('admin_user_delete', uid=r.id) }}" data-confirm="Are you sure to delete this user permanently?">
+        <form method="post" action="{{ url_for('admin.user_delete', user_id=r.id) }}" data-confirm="Are you sure to delete this user permanently?">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
           <button class="dropdown-item"><span class="bi bi-trash text-danger"></span> Delete</button></form>
       </div></div></td>
   </tr>

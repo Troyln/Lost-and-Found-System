@@ -1,11 +1,11 @@
-{% extends 'base.html' %}
+{% extends 'public/base.html' %}
 {% block content %}
 <h1 class="pageTitle text-center titleTxt">Lost and Found Items</h1>
 <hr class="mx-auto bg-primary border-primary opacity-100" style="width:50px">
 <div class="container-sm">
   <div class="row">
     <div class="col-lg-3 col-md-4 col-sm-12 col-12">
-      <form class="mb-3" method="get" action="{{ url_for('items') }}">
+      <form class="mb-3" method="get" action="{{ url_for('public.items') }}">
         {% if cat %}<input type="hidden" name="cid" value="{{ cat.id }}">{% endif %}
         <div class="input-group">
           <input type="search" name="q" value="{{ search }}" class="form-control" placeholder="Search items...">
@@ -13,9 +13,9 @@
         </div>
       </form>
       <div class="list-group">
-        <a href="{{ url_for('items') }}" class="list-group-item list-group-item-action{{ ' active' if not cat }}">All Items</a>
+        <a href="{{ url_for('public.items') }}" class="list-group-item list-group-item-action{{ ' active' if not cat }}">All Items</a>
         {% for c in categories %}
-        <a href="{{ url_for('items', cid=c.id) }}" class="list-group-item list-group-item-action{{ ' active' if cat and cat.id == c.id }}">{{ c.name }}</a>
+        <a href="{{ url_for('public.items', cid=c.id) }}" class="list-group-item list-group-item-action{{ ' active' if cat and cat.id == c.id }}">{{ c.name }}</a>
         {% endfor %}
       </div>
     </div>
@@ -26,7 +26,7 @@
       {% endif %}
       <div id="item-list">
         {% for row in rows %}
-        <a href="{{ url_for('item_view', item_id=row.id) }}" class="item-item text-decoration-none text-reset">
+        <a href="{{ url_for('public.item_view', item_id=row.id) }}" class="item-item text-decoration-none text-reset">
           <div class="card">
             <div class="item-card-img"><img src="{{ img(row.image_path) }}" alt=""></div>
             <div class="card-body pt-3">

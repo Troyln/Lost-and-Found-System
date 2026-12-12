@@ -1,4 +1,4 @@
-{% extends 'base.html' %}
+{% extends 'public/base.html' %}
 {% block content %}
 <h1 class="pageTitle text-center">Our Contact Information</h1>
 <hr class="mx-auto bg-primary border-primary opacity-100" style="width:50px">
@@ -6,9 +6,8 @@
   <div class="col-lg-7 col-md-6 col-sm-12 col-12">
     <div class="card"><div class="card-body py-4"><dl>
       <dt><b>Our Main Office is Located at:</b></dt><dd class="ps-4">{{ info.address }}</dd>
-      <dt><b>Email us:</b></dt><dd class="ps-4">{{ info.email }}</dd>
-      <dt><b>Telephone #:</b></dt><dd class="ps-4">{{ info.phone }}</dd>
-      <dt><b>Mobile #:</b></dt><dd class="ps-4">{{ info.mobile }}</dd>
+      <dt><b>Email us:</b></dt><dd class="ps-4">{{ info.contact_email }}</dd>
+      <dt><b>Telephone #:</b></dt><dd class="ps-4">{{ info.contact_phone }}</dd>
     </dl></div></div>
   </div>
   <div class="col-lg-5 col-md-6 col-sm-12 col-12">
@@ -16,10 +15,19 @@
       <form method="post">
       <div class="card-body py-4">
         <h4 class="pageTitle">Send us a Message</h4>
-        <div class="mb-3"><label class="form-label">Fullname</label><input type="text" class="form-control" name="fullname" required></div>
-        <div class="mb-3"><label class="form-label">Email</label><input type="email" class="form-control" name="email" required></div>
-        <div class="mb-3"><label class="form-label">Contact No.</label><input type="text" class="form-control" name="contact" required></div>
-        <div class="mb-3"><label class="form-label">Message</label><textarea rows="5" class="form-control" name="message" required></textarea></div>
+        {{ form.hidden_tag() }}
+        <div class="mb-3"><label class="form-label">Fullname</label>
+          {{ form.fullname(class="form-control", required=True) }}
+          {% if form.fullname.errors %}<div class="text-danger small">{{ form.fullname.errors[0] }}</div>{% endif %}</div>
+        <div class="mb-3"><label class="form-label">Email</label>
+          {{ form.email(class="form-control", required=True) }}
+          {% if form.email.errors %}<div class="text-danger small">{{ form.email.errors[0] }}</div>{% endif %}</div>
+        <div class="mb-3"><label class="form-label">Contact No.</label>
+          {{ form.contact(class="form-control", required=True) }}
+          {% if form.contact.errors %}<div class="text-danger small">{{ form.contact.errors[0] }}</div>{% endif %}</div>
+        <div class="mb-3"><label class="form-label">Message</label>
+          {{ form.message(class="form-control", rows=5, required=True) }}
+          {% if form.message.errors %}<div class="text-danger small">{{ form.message.errors[0] }}</div>{% endif %}</div>
       </div>
       <div class="card-footer"><div class="col-lg-4 col-md-6 col-sm-10 col-12 mx-auto">
         <button class="btn btn-primary btn-sm w-100"><i class="bi bi-send"></i> Send Message</button>

@@ -32,6 +32,52 @@
     -webkit-box-orient: vertical;
 }
 
+/* Responsive item grid */
+#item-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+@media (max-width: 768px) {
+  #item-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+.item-item {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.item-item .card {
+  height: 100%;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.item-item:hover .card {
+  box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+  transform: translateY(-2px);
+}
+
+.item-card-img {
+  height: 200px;
+  overflow: hidden;
+  background: #f8f9fa;
+}
+
+.item-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.item-item:hover .item-card-img img {
+  transform: scale(1.05);
+}
+
 .modal-dialog.large {
     width: 80% !important;
     max-width: unset;

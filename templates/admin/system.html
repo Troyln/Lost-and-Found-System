@@ -2,23 +2,34 @@
 {% block content %}
 <div class="card rounded-0"><form method="post" enctype="multipart/form-data">
   <div class="card-body pt-4"><div class="container-fluid">
+    {{ form.hidden_tag() }}
     <h5 class="card-title">System Details</h5>
     <div class="row">
-      <div class="col-md-6 mb-3"><label class="form-label">System Name</label><input type="text" name="name" class="form-control" value="{{ info.name }}" required></div>
-      <div class="col-md-6 mb-3"><label class="form-label">System Short Name</label><input type="text" name="short_name" class="form-control" value="{{ info.short_name }}" required></div>
+      <div class="col-md-6 mb-3"><label class="form-label">System Name</label>
+        {{ form.site_name(class="form-control", required=True) }}
+        {% if form.site_name.errors %}<div class="text-danger small">{{ form.site_name.errors[0] }}</div>{% endif %}</div>
+      <div class="col-md-6 mb-3"><label class="form-label">System Short Name</label>
+        {{ form.short_name(class="form-control", required=True) }}
+        {% if form.short_name.errors %}<div class="text-danger small">{{ form.short_name.errors[0] }}</div>{% endif %}</div>
     </div>
     <h5 class="card-title">Contact Information</h5>
     <div class="row">
-      <div class="col-md-6 mb-3"><label class="form-label">Email</label><input type="email" name="email" class="form-control" value="{{ info.email }}"></div>
-      <div class="col-md-3 mb-3"><label class="form-label">Telephone #</label><input type="text" name="phone" class="form-control" value="{{ info.phone }}"></div>
-      <div class="col-md-3 mb-3"><label class="form-label">Mobile #</label><input type="text" name="mobile" class="form-control" value="{{ info.mobile }}"></div>
-      <div class="col-12 mb-3"><label class="form-label">Address</label><textarea name="address" rows="2" class="form-control">{{ info.address }}</textarea></div>
+      <div class="col-md-6 mb-3"><label class="form-label">Email</label>
+        {{ form.contact_email(class="form-control", required=True) }}
+        {% if form.contact_email.errors %}<div class="text-danger small">{{ form.contact_email.errors[0] }}</div>{% endif %}</div>
+      <div class="col-md-6 mb-3"><label class="form-label">Phone</label>
+        {{ form.contact_phone(class="form-control") }}
+        {% if form.contact_phone.errors %}<div class="text-danger small">{{ form.contact_phone.errors[0] }}</div>{% endif %}</div>
+      <div class="col-12 mb-3"><label class="form-label">Address</label>
+        {{ form.address(class="form-control", rows=2) }}
+        {% if form.address.errors %}<div class="text-danger small">{{ form.address.errors[0] }}</div>{% endif %}</div>
     </div>
     <h5 class="card-title">Images</h5>
     <div class="row">
       <div class="col-md-6 mb-3"><label class="form-label">System Logo</label>
-        <input type="file" name="logo" class="form-control" accept="image/png, image/jpeg">
-        <img src="{{ img(info.logo) }}" class="img-thumbnail logo-rounded mt-2" style="height:90px" alt=""></div>
+        {{ form.logo(class="form-control", accept="image/png, image/jpeg") }}
+        <img src="{{ img(info.logo) }}" class="img-thumbnail logo-rounded mt-2" style="height:90px" alt="">
+        {% if form.logo.errors %}<div class="text-danger small">{{ form.logo.errors[0] }}</div>{% endif %}</div>
       <div class="col-md-6 mb-3"><label class="form-label">Website Cover</label>
         <input type="file" name="cover" class="form-control" accept="image/png, image/jpeg">
         <img src="{{ img(info.cover) }}" class="img-thumbnail mt-2" style="height:90px" alt=""></div>
@@ -36,7 +47,8 @@
   {% for b in banners %}
     <div class="col-md-3 col-6 mb-3 text-center">
       <img src="{{ url_for('static', filename='uploads/banner/' ~ b) }}" class="img-thumbnail" style="height:100px;object-fit:cover" alt="">
-      <form method="post" action="{{ url_for('admin_banner_delete', name=b) }}" data-confirm="Remove this banner image?" class="mt-1">
+      <form method="post" action="{{ url_for('admin.banner_delete', name=b) }}" data-confirm="Remove this banner image?" class="mt-1">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <button class="btn btn-outline-danger btn-sm"><i class="bi bi-trash"></i> Remove</button></form>
     </div>
   {% endfor %}

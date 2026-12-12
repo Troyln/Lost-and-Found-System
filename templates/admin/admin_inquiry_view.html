@@ -1,0 +1,17 @@
+{% extends 'admin/base.html' %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-lg-8 col-md-10">
+<div class="card rounded-0"><div class="card-body"><div class="container-fluid"><dl>
+  <dt class="text-muted">Date Sent</dt><dd class="ps-4">{{ inquiry.created_at|dt }}</dd>
+  <dt class="text-muted">Full Name</dt><dd class="ps-4">{{ inquiry.fullname }}</dd>
+  <dt class="text-muted">Contact #</dt><dd class="ps-4">{{ inquiry.contact }}</dd>
+  <dt class="text-muted">Email</dt><dd class="ps-4">{{ inquiry.email }}</dd>
+  <dt class="text-muted">Message</dt><dd class="ps-4">{{ inquiry.message|nl2br }}</dd>
+</dl></div></div>
+<div class="card-footer py-2 text-center d-flex justify-content-center gap-2">
+  <form method="post" action="{{ url_for('admin.inquiry_delete', inq_id=inquiry.id) }}" data-confirm="Are you sure to delete this message permanently?">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button class="btn btn-danger btn-sm"><i class="bi bi-trash"></i> Delete</button></form>
+  <a class="btn btn-light btn-sm border" href="{{ url_for('admin.inquiries') }}"><i class="bi bi-chevron-left"></i> Back to List</a>
+</div></div></div></div>
+{% endblock %}

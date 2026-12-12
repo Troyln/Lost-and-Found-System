@@ -4,7 +4,7 @@
 <body>
 <header id="header" class="header fixed-top d-flex align-items-center">
   <div class="d-flex align-items-center justify-content-between">
-    <a href="{{ url_for('admin_home') }}" class="logo d-flex align-items-center">
+    <a href="{{ url_for('admin.home') }}" class="logo d-flex align-items-center">
       <img src="{{ img(info.logo) }}" alt="System Logo">
       <span class="d-none d-lg-block">{{ info.short_name }}</span>
     </a>
@@ -23,7 +23,7 @@
             <span>{{ 'Administrator' if current_user.type == 1 else 'Staff' }}</span>
           </li>
           <li><hr class="dropdown-divider"></li>
-          <li><a class="dropdown-item d-flex align-items-center" href="{{ url_for('admin_logout') }}"><i class="bi bi-box-arrow-right"></i><span>Sign Out</span></a></li>
+          <li><a class="dropdown-item d-flex align-items-center" href="{{ url_for('admin.logout') }}"><i class="bi bi-box-arrow-right"></i><span>Sign Out</span></a></li>
         </ul>
       </li>
     </ul>
@@ -32,15 +32,18 @@
 
 <aside id="sidebar" class="sidebar">
   <ul class="sidebar-nav" id="sidebar-nav">
-    <li class="nav-item"><a class="nav-link {{ '' if page == 'home' else 'collapsed' }}" href="{{ url_for('admin_home') }}"><i class="bi bi-grid"></i><span>Dashboard</span></a></li>
-    <li class="nav-item"><a class="nav-link {{ '' if page == 'items' else 'collapsed' }}" href="{{ url_for('admin_items') }}"><i class="bi bi-question-octagon"></i><span>Items</span></a></li>
-    <li class="nav-item"><a class="nav-link {{ '' if page == 'categories' else 'collapsed' }}" href="{{ url_for('admin_categories') }}"><i class="bi bi-menu-button-wide"></i><span>Categories</span></a></li>
-    <li class="nav-item"><a class="nav-link {{ '' if page == 'inquiries' else 'collapsed' }}" href="{{ url_for('admin_inquiries') }}"><i class="bi bi-envelope"></i><span>Messages</span></a></li>
-    <li class="nav-item"><a class="nav-link {{ '' if page == 'page_welcome' else 'collapsed' }}" href="{{ url_for('admin_page_edit', name='welcome') }}"><i class="bi bi-window-sidebar"></i><span>Welcome Page</span></a></li>
+    <li class="nav-item"><a class="nav-link {{ '' if page == 'home' else 'collapsed' }}" href="{{ url_for('admin.home') }}"><i class="bi bi-grid"></i><span>Dashboard</span></a></li>
+    <li class="nav-item"><a class="nav-link {{ '' if page == 'items' else 'collapsed' }}" href="{{ url_for('admin.items') }}"><i class="bi bi-question-octagon"></i><span>Items</span></a></li>
+    <li class="nav-item"><a class="nav-link {{ '' if page == 'categories' else 'collapsed' }}" href="{{ url_for('admin.categories') }}"><i class="bi bi-menu-button-wide"></i><span>Categories</span></a></li>
+    <li class="nav-item"><a class="nav-link {{ '' if page == 'inquiries' else 'collapsed' }}" href="{{ url_for('admin.inquiries') }}"><i class="bi bi-envelope"></i><span>Messages</span></a></li>
+    <li class="nav-item"><a class="nav-link {{ '' if page == 'page_welcome' else 'collapsed' }}" href="{{ url_for('admin.page_edit', name='welcome') }}"><i class="bi bi-window-sidebar"></i><span>Welcome Page</span></a></li>
+    <li class="nav-heading">Reports</li>
+    <li class="nav-item"><a class="nav-link {{ '' if page == 'reports' else 'collapsed' }}" href="{{ url_for('admin.claimed_report') }}"><i class="bi bi-check-circle"></i><span>Claimed Items</span></a></li>
+    <li class="nav-item"><a class="nav-link {{ '' if page == 'reports' else 'collapsed' }}" href="{{ url_for('admin.lost_report') }}"><i class="bi bi-question-circle"></i><span>Lost Items</span></a></li>
     {% if current_user.type == 1 %}
     <li class="nav-heading">Maintenance</li>
-    <li class="nav-item"><a class="nav-link {{ '' if page == 'users' else 'collapsed' }}" href="{{ url_for('admin_users') }}"><i class="bi bi-people"></i><span>Users</span></a></li>
-    <li class="nav-item"><a class="nav-link {{ '' if page == 'system' else 'collapsed' }}" href="{{ url_for('admin_system') }}"><i class="bi bi-gear"></i><span>System Information</span></a></li>
+    <li class="nav-item"><a class="nav-link {{ '' if page == 'users' else 'collapsed' }}" href="{{ url_for('admin.users') }}"><i class="bi bi-people"></i><span>Users</span></a></li>
+    <li class="nav-item"><a class="nav-link {{ '' if page == 'system' else 'collapsed' }}" href="{{ url_for('admin.system') }}"><i class="bi bi-gear"></i><span>System Information</span></a></li>
     {% endif %}
   </ul>
 </aside>
@@ -49,7 +52,7 @@
   <div class="pagetitle">
     <h1>{{ title }}</h1>
     <nav><ol class="breadcrumb">
-      <li class="breadcrumb-item"><a href="{{ url_for('admin_home') }}">Dashboard</a></li>
+      <li class="breadcrumb-item"><a href="{{ url_for('admin.home') }}">Dashboard</a></li>
       {% if page != 'home' %}<li class="breadcrumb-item active">{{ title }}</li>{% endif %}
     </ol></nav>
   </div>
@@ -62,6 +65,17 @@
 <script src="{{ url_for('static', filename='vendor/simple-datatables/simple-datatables.js') }}"></script>
 <script src="{{ url_for('static', filename='js/main.js') }}"></script>
 <script>
+  // Add CSRF protection to any POST form that is missing hidden_tag(), such as delete forms.
+  var csrfToken = "{{ csrf_token() }}";
+  document.querySelectorAll('form[method="post"]').forEach(function(form){
+    if (!form.querySelector('input[name="csrf_token"]')) {
+      var input = document.createElement('input');
+      input.type = 'hidden';
+      input.name = 'csrf_token';
+      input.value = csrfToken;
+      form.appendChild(input);
+    }
+  });
   // any <form data-confirm="..."> asks before submitting (used for delete buttons)
   document.addEventListener('submit', function(e){
     var m = e.target.getAttribute('data-confirm');

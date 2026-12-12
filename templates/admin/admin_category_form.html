@@ -1,0 +1,23 @@
+{% extends 'admin/base.html' %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-lg-8 col-md-10">
+<div class="card rounded-0"><form method="post">
+  <div class="card-header py-1"><b>{{ 'Update Category Details' if category else 'New Category Entry' }}</b></div>
+  <div class="card-body"><div class="container-fluid mt-3">
+    {{ form.hidden_tag() }}
+    <div class="mb-3"><label class="form-label">Name</label>
+      {{ form.name(class="form-control form-control-sm rounded-0", required=True, autofocus=True) }}
+      {% if form.name.errors %}<div class="text-danger small">{{ form.name.errors[0] }}</div>{% endif %}</div>
+    <div class="mb-3"><label class="form-label">Description</label>
+      {{ form.description(class="form-control form-control-sm rounded-0", rows=4) }}
+      {% if form.description.errors %}<div class="text-danger small">{{ form.description.errors[0] }}</div>{% endif %}</div>
+    <div class="mb-3"><label class="form-label">Status</label>
+      {{ form.status(class="form-select form-select-sm rounded-0") }}
+      {% if form.status.errors %}<div class="text-danger small">{{ form.status.errors[0] }}</div>{% endif %}</div>
+  </div></div>
+  <div class="card-footer py-2 text-center">
+    <button class="btn btn-primary btn-sm"><i class="bi bi-save"></i> Save</button>
+    <a class="btn btn-light btn-sm border" href="{{ url_for('admin.categories') }}"><i class="bi bi-x-lg"></i> Cancel</a>
+  </div>
+</form></div></div></div>
+{% endblock %}

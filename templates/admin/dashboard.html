@@ -1,0 +1,64 @@
+{% extends 'admin/base.html' %}
+{% macro card(title, sub, value, icon, color) %}
+<div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-12 col-12">
+  <div class="card info-card"><div class="card-body">
+    <h5 class="card-title">{{ title }} <span>| {{ sub }}</span></h5>
+    <div class="d-flex align-items-center justify-content-between">
+      <div class="card-icon rounded-circle d-flex align-items-center justify-content-center bg-{{ color }} bg-opacity-25 text-{{ color }}"><i class="bi bi-{{ icon }}"></i></div>
+      <div class="ps-3"><h6>{{ value }}</h6></div>
+    </div>
+  </div></div>
+</div>
+{% endmacro %}
+{% block content %}
+<section class="section dashboard"><div class="row">
+  {{ card('Categories', 'Total', stats.total_categories, 'menu-button-wide', 'success') }}
+  {{ card('Items', 'Pending', stats.pending_items, 'question-octagon', 'dark') }}
+  {{ card('Items', 'Published', stats.published_items, 'question-octagon', 'primary') }}
+  {{ card('Items', 'Claimed', stats.claimed_items, 'check-circle', 'success') }}
+  {{ card('Inquiries', 'Total', stats.total_inquiries, 'envelope', 'info') }}
+  {{ card('Inquiries', 'Unread', stats.unread_inquiries, 'envelope', 'danger') }}
+  <div class="col-12"><div class="card"><div class="card-body">
+    <h5 class="card-title">Recent Items</h5>
+    {% if recent_items %}
+    <div class="table-responsive">
+      <table class="table table-sm table-hover">
+        <thead><tr><th>Title</th><th>Category</th><th>Status</th><th>Date</th></tr></thead>
+        <tbody>
+        {% for item in recent_items %}
+        <tr>
+          <td>{{ item.title }}</td>
+          <td>{{ item.category.name if item.category else 'N/A' }}</td>
+          <td>{% if item.status == 1 %}<span class="badge bg-primary">Published</span>
+              {% elif item.status == 2 %}<span class="badge bg-success">Claimed</span>
+              {% else %}<span class="badge bg-secondary">Pending</span>{% endif %}</td>
+          <td>{{ item.created_at|dt }}</td>
+        </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}<div class="text-muted text-center">No items yet</div>{% endif %}
+  </div></div></div>
+  <div class="col-12"><div class="card"><div class="card-body">
+    <h5 class="card-title">Recent Inquiries</h5>
+    {% if recent_inquiries %}
+    <div class="table-responsive">
+      <table class="table table-sm table-hover">
+        <thead><tr><th>Name</th><th>Email</th><th>Status</th><th>Date</th></tr></thead>
+        <tbody>
+        {% for inq in recent_inquiries %}
+        <tr>
+          <td>{{ inq.fullname }}</td>
+          <td>{{ inq.email }}</td>
+          <td>{% if inq.status == 1 %}<span class="badge bg-success">Read</span>{% else %}<span class="badge bg-secondary">Unread</span>{% endif %}</td>
+          <td>{{ inq.created_at|dt }}</td>
+        </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}<div class="text-muted text-center">No inquiries yet</div>{% endif %}
+  </div></div></div>
+</div></section>
+{% endblock %}
